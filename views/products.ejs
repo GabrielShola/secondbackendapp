@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .new{
+            display: flex;
+            flex-wrap: wrap;
+            /* width: 300px; */
+            /* border: 2px solid green; */
+            gap: 20px;
+        }
+        .each{
+            width: 300px;
+            height: 350px;
+            border: 2px solid yellow;
+            padding: 5px;
+           
+          
+        }
+        .each p{
+             line-height: 2px;
+        }
+        
+    </style>
+</head>
+<body>
+    <h1>New products</h1>
+  <div class="new">
+    <% newProducts.forEach((products, index)=> { %>
+     <div class="each">
+    <h2>Product Name: <%= products.name  %></h2>
+     <p>Texture: <%= products.design  %></p><br>
+     <p>Design: <%= products.quality  %></p><br>
+     <p>Company: <%=products.company  %></p><br>
+      <p>Location: <%=products.location  %></p><br>
+     <p>Price: <%= products.price  %></p><br>
+    <form action="/delete/<%= index %>" method="post">
+         <button style="background-color: red; color: white;">Delete</button>
+    </form>
+   <form action="/editProduct/<%=index %>" method="get">
+      <button style="background-color: black; color: white;">Edit</button>
+   </form>
+    </div>
+   
+     
+    <% }) %>
+  </div>
+    
+</body>
+</html>
